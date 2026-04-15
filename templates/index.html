@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Простое приложение</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Добро пожаловать!</h1>
+        
+        {% if name %}
+        <div class="greeting">
+            <h2>Привет, {{ name }}! 👋</h2>
+        </div>
+        {% endif %}
+        
+        <div class="links">
+            <p>Примеры маршрутов:</p>
+            <ul>
+                <li><a href="/hello/Иван">/hello/Иван</a> - Приветствие</li>
+                <li><a href="/api/data">/api/data</a> - JSON API</li>
+            </ul>
+        </div>
+        
+        <div class="form-section">
+            <h3>Форма для отправки</h3>
+            <form action="/submit" method="post">
+                <input type="text" name="name" placeholder="Введите ваше имя" required>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+        
+        <div class="api-section">
+            <h3>Тест API (POST запрос)</h3>
+            <button onclick="sendApiRequest()">Отправить тестовые данные</button>
+            <pre id="api-response"></pre>
+        </div>
+    </div>
+
+    <script>
+    function sendApiRequest() {
+        fetch('/api/data', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                test: 'данные',
+                number: 42,
+                items: ['a', 'b', 'c']
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('api-response').textContent = 
+                JSON.stringify(data, null, 2);
+        });
+    }
+    </script>
+</body>
+</html>
